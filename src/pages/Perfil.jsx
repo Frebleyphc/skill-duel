@@ -4,6 +4,8 @@ import { useNavigate } from 'react-router-dom'
 import { supabase, getProfile, updateProfile, getDuelHistory, getCategoryStats } from '../lib/supabase'
 import { useAuth }     from '../hooks/useAuth'
 import TopNav          from '../components/layout/TopNav'
+import Avatar          from '../components/ui/Avatar'
+import AvatarPicker    from '../components/ui/AvatarPicker'
 import BottomNav       from '../components/layout/BottomNav'
 import styles          from './Perfil.module.css'
 
@@ -25,7 +27,7 @@ export default function Perfil() {
   const [duelHistory, setDuelHistory] = useState([])
   const [catStats, setCatStats] = useState([])
   const [editing, setEditing]   = useState(false)
-  const [form, setForm]         = useState({ full_name:'', handle:'', city:'', avatar_initials:'' })
+  const [form, setForm]         = useState({ full_name:'', handle:'', city:'', avatar_initials:'', avatar_id:null })
   const [saving, setSaving]     = useState(false)
   const [editError, setEditError] = useState('')
 
@@ -46,6 +48,7 @@ export default function Perfil() {
       handle:          profile?.handle || '',
       city:            profile?.city || '',
       avatar_initials: profile?.avatar_initials || '',
+      avatar_id:       profile?.avatar_id ?? null,
     })
     setEditError('')
     setEditing(true)
@@ -58,6 +61,7 @@ export default function Perfil() {
       handle:          form.handle.trim().toLowerCase().replace(/^@/, ''),
       city:            form.city.trim() || null,
       avatar_initials: form.avatar_initials.trim().toUpperCase().slice(0, 2),
+      avatar_id:       form.avatar_id,
     }
     if (!updates.full_name) return setEditError('El nombre no puede estar vacio.')
     if (!/^[a-z0-9_.]{3,20}$/.test(updates.handle))
@@ -108,7 +112,7 @@ export default function Perfil() {
 
         <div className={styles.hero}>
           <div className={styles.heroTop}>
-            <div className={styles.av}>{initials}</div>
+            <Avatar avatarId={profile?.avatar_id} initials={initials} size={60} />
             <div className={styles.heroInfo}>
               <div className={styles.heroName}>{name}</div>
               <div className={styles.heroHandle}>
@@ -145,6 +149,7 @@ export default function Perfil() {
         {editing && (
           <form onSubmit={saveEdit} style={{ padding:'20px', display:'grid', gap:'12px',
             background:'var(--surface)', borderBottom:'1px solid var(--border)' }}>
+            <AvatarPicker value={form.avatar_id} onChange={id => setForm({ ...form, avatar_id: id })} />
             {[
               { key:'full_name',       label:'Nombre',            max:60 },
               { key:'handle',          label:'Usuario (sin @)',   max:20 },

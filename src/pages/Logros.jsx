@@ -4,6 +4,7 @@ import { useAuth }   from '../hooks/useAuth'
 import { getProfile, getCategoryStats } from '../lib/supabase'
 import TopNav        from '../components/layout/TopNav'
 import BottomNav     from '../components/layout/BottomNav'
+import Avatar        from '../components/ui/Avatar'
 import styles        from './Logros.module.css'
 
 const ALL_BADGES = [
@@ -100,7 +101,7 @@ export default function Logros() {
   return (
     <div className={styles.page}>
       <TopNav right={<Link to="/perfil" className={styles.avatar}>
-        {profile?.avatar_initials || '..'}
+        <Avatar avatarId={profile?.avatar_id} initials={profile?.avatar_initials || '..'} size={32} />
       </Link>} />
 
       <main className={styles.content}>

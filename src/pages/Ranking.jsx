@@ -4,6 +4,7 @@ import { useAuth }   from '../hooks/useAuth'
 import { getRanking, getProfile, getRankingByCategory } from '../lib/supabase'
 import TopNav        from '../components/layout/TopNav'
 import BottomNav     from '../components/layout/BottomNav'
+import Avatar        from '../components/ui/Avatar'
 import styles        from './Ranking.module.css'
 
 const TABS = [
@@ -32,7 +33,7 @@ function LbRow({ player, isMe, index }) {
   return (
     <div className={`${styles.lbRow} ${isMe ? styles.lbRowMe : ''}`}>
       <div className={`${styles.pos} ${medalClass[pos] || ''}`}>{pos}</div>
-      <div className={styles.av} style={{ background: bg }}>{initials}</div>
+      <Avatar avatarId={player.avatar_id} initials={initials} size={30} bg={bg} />
       <div className={styles.info}>
         <div className={`${styles.name} ${isMe ? styles.nameMe : ''}`}>
           {player.full_name}{isMe ? ' (Tu)' : ''}
@@ -72,7 +73,7 @@ export default function Ranking() {
   return (
     <div className={styles.page}>
       <TopNav right={<Link to="/perfil" className={styles.avatar}>
-        {myProfile?.avatar_initials || '..'}
+        <Avatar avatarId={myProfile?.avatar_id} initials={myProfile?.avatar_initials || '..'} size={32} />
       </Link>} />
 
       <main className={styles.content}>
