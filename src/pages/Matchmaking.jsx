@@ -12,7 +12,7 @@ const QUESTION_FALLBACK = [
   { question: '¿Que es un wireframe?', option_a: 'Prototipo con colores', option_b: 'Esquema basico de pantalla', option_c: 'Logo', option_d: 'Tipo de fuente', correct: 1 },
   { question: '¿Que es el CPM?', option_a: 'Costo por mensaje', option_b: 'Costo por mil impresiones', option_c: 'Costo por minuto', option_d: 'Costo por mercado', correct: 1 },
   { question: '¿Que hace display flex?', option_a: 'Oculta el elemento', option_b: 'Activa caja flexible', option_c: 'Agrega borde', option_d: 'Cambia color', correct: 1 },
-  { question: '¿Que es el prompting?', option_a: 'Programar', option_b: 'Guiar una IA con instrucciones', option_c: 'Entrenar modelos', option_d: 'Disenar redes', correct: 1 },
+  { question: '¿Que es el prompting?', option_a: 'Programar', option_b: 'Guiar una IA con instrucciones', option_c: 'Entrenar modelos', option_d: 'Diseñar redes', correct: 1 },
 ]
 
 const SEED_PLAYERS = [
